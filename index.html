@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>DEPTH — премиальный детейлинг в Екатеринбурге</title>
+    <meta name="description" content="Полировка кузова, керамическое покрытие, защитная плёнка и уход за салоном в Екатеринбурге. Посмотрите работы DEPTH и рассчитайте стоимость и срок.">
+    <link rel="canonical" href="https://mrs1nner.github.io/depth-detailing/">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#faf9f7">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="DEPTH">
+    <meta property="og:title" content="DEPTH — премиальный детейлинг в Екатеринбурге">
+    <meta property="og:description" content="Демонстрационный сайт студии детейлинга с портфолио, сравнением до и после и расчётом стоимости.">
+    <meta property="og:url" content="https://mrs1nner.github.io/depth-detailing/">
+    <meta property="og:image" content="https://mrs1nner.github.io/depth-detailing/images/share.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Красный Ferrari в светлой студии DEPTH">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DEPTH — премиальный детейлинг">
+    <meta name="twitter:description" content="Демонстрационный сайт студии детейлинга в Екатеринбурге.">
+    <meta name="twitter:image" content="https://mrs1nner.github.io/depth-detailing/images/share.jpg">
+    <meta name="twitter:image:alt" content="Красный Ferrari в светлой студии DEPTH">
+    <link rel="icon" href="images/icon.svg">
+    <link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+  </head>
+  <body id="top">
+    <header>
+      <a class="logo" href="#top" aria-label="DEPTH — в начало"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 34" fill="#d71920"><path d="M10 1H37C61 1 55 33 30 33H0L8 22H31C41 22 45 11 35 11H3Z"/><path d="M3 14H33L29 19H0Z"/></svg><svg viewBox="0 0 155 25" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1 1H19Q31 1 31 12.5T19 24H1ZM8 7V18H18Q24 18 24 12.5T18 7ZM35 1H61V7H42V10H59V15H42V18H61V24H35ZM66 1H85C98 1 98 18 85 18H73V24H66ZM73 7V12H84C88 12 88 7 84 7ZM96 1H123V7H113V24H106V7H96ZM126 1H133V9H147V1H154V24H147V15H133V24H126Z"/></svg></a>
+      <nav>
+        <a href="#services">Услуги</a><a href="#works">Наши работы</a><a href="#calc">Калькулятор</a><a href="#studio">О студии</a><a href="#contacts">Контакты</a>
+      </nav>
+      <button class="btn book">Записаться <i></i></button><button id="burger" aria-label="Открыть меню"><span></span></button>
+    </header>
+    <main>
+      <section class="hero">
+        <picture>
+          <source media="(max-width: 760px)" srcset="images/phone540.webp 540w, images/phone900.webp 900w, images/phone1280.webp 1280w" sizes="100vw"><img src="images/hero1500.webp" srcset="images/hero1100.webp 1100w, images/hero1500.webp 1500w, images/hero1860.webp 1860w" sizes="88vw" fetchpriority="high" width="1860" height="846" alt="Красный Ferrari 296 GTB в студии DEPTH">
+        </picture>
+        <div class="intro">
+        <div class="label">Детейлинг-студия</div>
+        <h1><span>Безупречность</span><span>в каждой детали<b>.</b></span></h1>
+        <p>Премиальный детейлинг и защита<br>автомобиля в Екатеринбурге</p>
+        <a class="btn" href="#calc">Рассчитать стоимость <i></i></a></div>
+        <a class="down" href="#services"><em><i></i></em>Листайте вниз</a>
+      </section>
+      <section id="services" class="wrap">
+        <div class="label reveal">01 / Услуги</div>
+        <h2 class="reveal">Услуги студии</h2>
+        <div class="split">
+        <div class="reveal" id="tabs"></div>
+        <div class="photo reveal" id="process"><img src="images/s0-588.webp" srcset="images/s0-360.webp 360w, images/s0-588.webp 588w" sizes="(max-width:760px) 90vw,45vw" width="588" height="428" loading="lazy" alt="Полировка кузова"></div>
+        <div id="details" aria-live="polite"></div></div>
+      </section>
+      <section class="wrap tint">
+        <div class="label reveal">02 / Полировка</div>
+        <h2 class="reveal">До и после</h2>
+        <div class="comparison photo reveal"><img loading="lazy" width="1774" height="887" data-src="images/after1280.webp" data-srcset="images/after760.webp 760w, images/after1280.webp 1280w, images/after1774.webp 1774w" sizes="100vw" alt="Отражения после полировки"><img loading="lazy" width="1774" height="887" data-src="images/before1280.webp" data-srcset="images/before760.webp 760w, images/before1280.webp 1280w, images/before1774.webp 1774w" sizes="100vw" alt="Микрориски на лаке"><span>До</span><span>После</span>
+        <div class="rail"><strong>‹　›</strong></div><input aria-label="Доля кадра до полировки" type="range" min="0" max="100" value="50"></div>
+      </section>
+      <section class="wrap" id="works">
+        <div class="label reveal">03 / Портфолио</div>
+        <h2 class="reveal">Наши работы</h2>
+        <div id="projects"></div>
+      </section>
+      <section class="wrap tint" id="calc">
+        <div class="label reveal">04 / Калькулятор</div>
+        <h2 class="reveal">Расчёт стоимости</h2>
+        <div class="calculator">
+        <div class="reveal">
+        <h3>Класс автомобиля</h3>
+        <div id="classes"></div>
+        <h3>Услуги</h3>
+        <div id="choices"></div></div>
+        <aside class="reveal">
+        <h3>Ваш расчёт</h3>
+        <div id="summary" aria-live="polite"></div>
+        <div id="price"></div><p id="term"></p><button class="btn book" disabled>Записаться <i></i></button><small>Предварительная стоимость. Точную сумму согласуем после осмотра автомобиля.</small></aside></div>
+      </section>
+      <section class="wrap" id="studio">
+        <div class="studio"><img class="photo reveal" data-src="images/s5-588.webp" data-srcset="images/s5-360.webp 360w, images/s5-588.webp 588w" sizes="(max-width:760px) 90vw,43vw" width="588" height="428" loading="lazy" alt="Рабочий бокс студии DEPTH">
+        <div class="reveal">
+        <div class="label">05 / О студии</div>
+        <h2>Студия DEPTH</h2><p>Начинаем с осмотра под направленным светом. Измеряем толщину покрытия и отмечаем участки, где лак требует особенно бережной обработки.</p><p>На небольшом участке подбираем сочетание круга и пасты. После полировки убираем остатки состава и проверяем отражения в нескольких направлениях.</p><p>Перед выдачей вместе с вами осматриваем кузов и объясняем, когда можно мыть автомобиль и как ухаживать за покрытием.</p></div></div>
+      </section>
+    </main>
+    <footer class="wrap tint" id="contacts">
+      <div class="label reveal">06 / Контакты</div>
+      <div class="contact reveal">
+      <h2>+7 (343) 000-29-60</h2><button class="btn book">Записаться <i></i></button></div>
+      <div class="contact"><p>Екатеринбург, ул. Моторная, 29<br>Ежедневно с 09:00 до 21:00</p><p>studio@depth.example</p></div>
+      <div class="end"><a class="logo" href="#top" aria-label="DEPTH — в начало"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 34" fill="#d71920"><path d="M10 1H37C61 1 55 33 30 33H0L8 22H31C41 22 45 11 35 11H3Z"/><path d="M3 14H33L29 19H0Z"/></svg><svg viewBox="0 0 155 25" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1 1H19Q31 1 31 12.5T19 24H1ZM8 7V18H18Q24 18 24 12.5T18 7ZM35 1H61V7H42V10H59V15H42V18H61V24H35ZM66 1H85C98 1 98 18 85 18H73V24H66ZM73 7V12H84C88 12 88 7 84 7ZM96 1H123V7H113V24H106V7H96ZM126 1H133V9H147V1H154V24H147V15H133V24H126Z"/></svg></a><small>Демонстрационный проект. Студия и контакты вымышлены. Данные не отправляются.</small><a href="#top" aria-label="Наверх"><i></i></a></div>
+    </footer>
+    <dialog aria-label="DEPTH">
+      <button class="close" aria-label="Закрыть">×</button>
+      <div id="panel"></div>
+    </dialog>
+  </body>
+</html>
+
