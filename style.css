@@ -222,3 +222,12 @@ label input[type=date]::-webkit-datetime-edit-fields-wrapper{padding:0}
 #tabs .pending{box-shadow:inset 3px 0 var(--red)}
 html:not(.keyboard-nav) dialog :focus{outline:none}
 html:not(.keyboard-nav) .comparison:focus-within{outline:none}
+
+/* Keep the real date input and native picker; align its visible value independently on touch devices. */
+label .date-field{display:block;position:relative;margin-top:.22em;color:inherit;font:inherit}
+label .date-field input{margin-top:0}
+label .date-value{display:none}
+@media(hover:none) and (pointer:coarse){
+ label .date-value{position:absolute;inset:1px 40px 1px 1px;display:flex;align-items:center;padding-left:10px;background:white;color:var(--ink);font:inherit;line-height:1.2;pointer-events:none;border-radius:2px;z-index:1}
+ label .date-value.empty{color:#777}
+}

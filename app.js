@@ -147,12 +147,15 @@ const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Yekaterinburg'})
 $$('.book').forEach(b=>b.onclick=()=>{
   if(!selected.size){$('#calc').scrollIntoView();$('#classes button.selected').focus({preventScroll:true});return}
   let {price,time}=estimate(car,selected),info=types[car]+' · '+names(selected)+'<br>'+rub(price)+' · '+hours(time)
-  openModal('<h2>Запись в студию</h2><p>'+info+'</p><form novalidate>'+['Имя','Телефон','Автомобиль','Желаемая дата'].map((title,i)=>'<label>'+title+'<input required aria-describedby="err'+i+'" '+['autocomplete="name" maxlength="64"','type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="24"','placeholder="Марка и модель" maxlength="80"','type="date" min="'+today()+'"'][i]+'><span id="err'+i+'"></span></label>').join('')+'<button class="btn">Подтвердить запись <i></i></button><small>Демозапись без отправки данных и бронирования.</small></form>')
-  let inputs=$$('form input')
+  openModal('<h2>Запись в студию</h2><p>'+info+'</p><form novalidate>'+['Имя','Телефон','Автомобиль','Желаемая дата'].map((title,i)=>'<label>'+title+(i===3?'<span class="date-field">':'')+'<input required aria-describedby="err'+i+'" '+['autocomplete="name" maxlength="64"','type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="24"','placeholder="Марка и модель" maxlength="80"','type="date" min="'+today()+'"'][i]+'>'+(i===3?'<span class="date-value" aria-hidden="true"></span></span>':'')+'<span id="err'+i+'"></span></label>').join('')+'<button class="btn">Подтвердить запись <i></i></button><small>Демозапись без отправки данных и бронирования.</small></form>')
+  let inputs=$('form input')
+  const dateInput=inputs[3],dateValue=$('.date-value')
+  const syncDate=()=>{dateValue.textContent=dateInput.value?dateInput.value.split('-').reverse().join('.'):'дд.мм.гггг';dateValue.classList.toggle('empty',!dateInput.value)}
+  dateInput.addEventListener('input',syncDate);dateInput.addEventListener('change',syncDate);syncDate()
   function check(el,i){
     let v=el.value.trim(),error=['Введите имя буквами','Введите российский номер с кодом +7 или 8','Укажите марку и модель','Выберите сегодняшнюю или будущую дату'][i]
     let ok=[/^[\p{L}][\p{L} ’\x27-]+$/u.test(v),/^[+\d ()-]+$/.test(v)&&/^[78]\d{10}$/.test(v.replace(/\D/g,'')),v.length>=2&&/\p{L}/u.test(v),v>=today()&&el.validity.valid][i]
-    el.setAttribute('aria-invalid',!ok);el.nextElementSibling.textContent=ok?'':error;return ok}
+    el.setAttribute('aria-invalid',!ok);$('#err'+i).textContent=ok?'':error;return ok}
   inputs.forEach((el,i)=>{el.onblur=()=>check(el,i);el.oninput=()=>{if(el.hasAttribute('aria-invalid'))check(el,i)}})
   $('form').onsubmit=e=>{e.preventDefault();let valid=inputs.map(check);if(valid.includes(false)){inputs[valid.indexOf(false)].focus();return}
     let [name,phone,model,date]=inputs.map(el=>el.value.trim())
