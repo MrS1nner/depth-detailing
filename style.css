@@ -42,7 +42,7 @@ em,.close,.controls button,.end>a:last-child{display:grid;place-items:center;wid
 .tint{background:#f5f5f3}
 h2{font-size:clamp(42px,4.3vw,84px);margin:.32em 0 .8em}
 h3{font-size:1.4em;font-weight:550;letter-spacing:-.04em;margin-bottom:.7em}
-.split,.calculator,.studio{display:grid;grid-template-columns:1fr 1.13fr;column-gap:6vw}
+.split,.calculator,.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);column-gap:6vw}
 #process{grid-column:2;grid-row:1/3;position:relative;overflow:hidden}
 #process img{position:absolute;height:100%;inset:0}
 .row{width:100%;border-top:1px solid var(--line);padding:.76em 0;gap:1em;letter-spacing:-.03em}
@@ -74,7 +74,7 @@ h3{font-size:1.4em;font-weight:550;letter-spacing:-.04em;margin-bottom:.7em}
 .project:hover img{transform:scale(1.035)}
 .caseLine{font-size:clamp(22px,2vw,42px);letter-spacing:-.04em;font-weight:550;margin:.6em 0 .1em}
 .caseLine i{font-size:.72em;color:var(--red)}
-.calculator{grid-template-columns:1.45fr 1fr;align-items:start}
+.calculator{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}
 #classes{gap:6px;margin-bottom:2em;flex-wrap:wrap}
 #classes button{font-size:.88em;padding:.85em 1em;border:1px solid #bbb;border-radius:4px}
 #classes .selected{color:white;background:var(--ink);border-color:var(--ink)}
@@ -88,7 +88,9 @@ aside{background:white;padding:2.8vw;border-top:3px solid var(--red)}
 aside .btn,form .btn{width:100%}
 small{font-size:.84em}
 aside small,form small{display:block;margin-top:1em;color:#595959}
-.studio{align-items:center;grid-template-columns:1fr 1fr}
+.studio{align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.studio>*{min-width:0}
+.studio img{min-width:0;max-width:100%;aspect-ratio:588/428}
 .studio img{height:100%;max-height:40vw}
 .studio p+p{margin-top:1em}
 .contact{margin:1.5em 0;gap:1em}
@@ -104,7 +106,7 @@ dialog::backdrop{background:#17171799}
 #gallery{aspect-ratio:2;touch-action:pan-y;background:var(--paper);object-fit:contain}
 .controls{margin:.7em 0}
 label{display:block;margin:.75em 0;font-size:15px}
-label input{display:block;width:100%;padding:.65em;border:1px solid #aaa;border-radius:3px;margin-top:.22em;background:white;min-width:0}
+label input{display:block;width:100%;height:44px;padding:0 10px;border:1px solid #aaa;border-radius:3px;margin-top:.22em;background:white;min-width:0}
 label span{color:#a81017;font-size:14px}
 [aria-invalid=true]{border-color:#a81017}
 @keyframes zoom{from{transform:scale(1.045)}}
@@ -130,7 +132,7 @@ header nav{display:none}header .btn{margin-left:auto}
 #burger{display:grid;place-items:center;width:44px;height:44px;margin-left:12px}
 #burger span{width:25px;height:10px;border-block:2px solid}
 .hero{height:55vw}picture{top:12%}.intro{top:10%}.down em{width:34px;height:34px}
-.calculator{grid-template-columns:1.25fr 1fr}.studio img{max-height:none}
+.calculator{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.studio img{max-height:none}
 #tabs .row{font-size:18px}#details p{min-height:6em}
 }
 @media(max-width:760px){
@@ -149,10 +151,10 @@ h1{font-size:min(10.15vw,61px);margin:.5em 0 .42em}
 .split,.calculator,.studio,#projects{grid-template-columns:100%;gap:24px}
 #process{grid-column:auto;grid-row:auto;aspect-ratio:1.6}
 #details{padding:0}#details p{min-height:6em}
-#tabs{display:flex;overflow:auto;scrollbar-width:none;gap:8px;margin-right:calc(-1 * var(--pad));padding:5px var(--pad) 5px 4px}
-#tabs .row{white-space:nowrap;font-size:15px;padding:11px 15px;border:1px solid #bbb;border-radius:3px;width:auto}
+#tabs{display:grid;gap:0;min-width:0}
+#tabs .row{font-size:16px;min-height:46px;padding:9px 10px;gap:12px;white-space:normal}
 #tabs .selected{background:var(--ink);color:white;border-color:var(--ink)}
-#tabs small,#tabs i{display:none}
+#tabs small{font-size:11px}#tabs i{flex:none;font-size:14px}
 .comparison img{height:78vw}.rail strong{width:44px;height:44px;font-size:20px}
 .project:first-child img,.project img{aspect-ratio:2.15}
 .project small{font-size:14px}#projects{gap:34px}
@@ -210,3 +212,11 @@ picture img{object-fit:fill}
 .project:not(:first-child)>div:first-child{--cut:clamp(14px,4vw,18px)}
 .comparison img{height:66vw}
 }
+
+/* Keep the native date picker and give it the same footprint as the other inputs. */
+label input[type=date]{position:relative;appearance:none;-webkit-appearance:none;min-width:0;min-height:44px;padding-right:40px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23555555' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E") no-repeat right 12px center}
+label input[type=date]::-webkit-calendar-picker-indicator{position:absolute;right:0;top:0;width:40px;height:100%;padding:0;opacity:0;cursor:pointer}
+label input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
+#tabs .pending{box-shadow:inset 3px 0 var(--red)}
+html:not(.keyboard-nav) dialog :focus{outline:none}
+html:not(.keyboard-nav) .comparison:focus-within{outline:none}

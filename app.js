@@ -27,17 +27,56 @@ function buttons(root,items,style,callback){
 function pressed(root,test){$$(root+' button').forEach((b,i)=>{b.classList.toggle('selected',test(i));b.setAttribute('aria-pressed',test(i))})}
 
 // Витрина услуг
+const serviceImages=new Map()
+const process=$('#process')
+function serviceImage(i){
+  if(!serviceImages.has(i)){
+    const img=new Image()
+    img.alt=services[i][0];img.width=588;img.height=428;img.sizes='(max-width:760px) 90vw,45vw'
+    const ready=new Promise((resolve,reject)=>{
+      img.onload=()=>resolve(img);img.onerror=reject
+      img.srcset='images/s'+i+'-360.webp 360w, images/s'+i+'-588.webp 588w';img.src='images/s'+i+'-588.webp'
+    }).then(async image=>{
+      if(image.decode)try{await image.decode()}catch{if(!image.naturalWidth)throw Error('Image unavailable')}
+      return image
+    }).catch(error=>{serviceImages.delete(i);throw error})
+    serviceImages.set(i,ready)
+  }
+  return serviceImages.get(i)
+}
 buttons('#tabs',services.map(([name],i)=>'<small>0'+(i+1)+'</small><span>'+name+'</span><i></i>'),'row',async(i,b)=>{
-  current=i;detail()
-  if(innerWidth<=760)b.scrollIntoView({inline:'center',block:'nearest'})
-  let v=++version,img=new Image()
-  img.alt=services[i][0];img.width=588;img.height=428;img.sizes='(max-width:760px) 90vw,45vw';img.srcset='images/s'+i+'-360.webp 360w, images/s'+i+'-588.webp 588w';img.src='images/s'+i+'-588.webp'
-  await img.decode()
-  if(v!==version)return
-  const box=$('#process');box.append(img)
-  if(!reduced.matches)await img.animate([{opacity:0,transform:'scale(1.04)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.37,.04,.22,1)'}).finished
-  if(v===version)box.replaceChildren(img)
+  const v=++version
+  $$('#tabs button').forEach(btn=>btn.classList.toggle('pending',btn===b&&i!==current))
+  process.setAttribute('aria-busy',String(i!==current))
+  if(i===current){const img=process.lastElementChild;img.getAnimations().forEach(a=>a.cancel());process.replaceChildren(img);return}
+  try{
+    const img=await serviceImage(i)
+    if(v!==version)return
+    const old=process.lastElementChild
+    old?.getAnimations().forEach(a=>a.cancel())
+    process.replaceChildren(old,img)
+    current=i;detail()
+    if(!reduced.matches){
+      const animation=img.animate([{opacity:.15},{opacity:1}],{duration:400,easing:'ease-out'})
+      await animation.finished.catch(()=>{})
+    }
+    if(v===version)process.replaceChildren(img)
+  }catch{
+    // Keep the last fully loaded service rather than showing mismatched content.
+  }finally{
+    if(v===version){process.setAttribute('aria-busy','false');$$('#tabs button').forEach(btn=>btn.classList.remove('pending'))}
+  }
 })
+$$('#tabs button').forEach((b,i)=>{
+  for(const event of ['pointerenter','focus'])b.addEventListener(event,()=>serviceImage(i).catch(()=>{}),{once:true})
+})
+const servicePreload=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+    servicePreload.disconnect()
+    for(let i=1;i<services.length;i++)serviceImage(i).catch(()=>{})
+  }
+},{rootMargin:'160px'})
+servicePreload.observe($('#tabs'))
 function detail(){
   pressed('#tabs',i=>i===current)
   let {price,time}=estimate(car,[current])
@@ -71,6 +110,8 @@ function compare(){
 slider.oninput=compare;window.addEventListener('resize',compare);compare()
 
 // Модальные окна и мобильное меню
+document.addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('keyboard-nav')},true)
+document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard-nav'),true)
 const dialog=$('dialog'),panel=$('#panel')
 let back,closing=false
 function openModal(html){
