@@ -70,13 +70,6 @@ buttons('#tabs',services.map(([name],i)=>'<small>0'+(i+1)+'</small><span>'+name+
 $$('#tabs button').forEach((b,i)=>{
   for(const event of ['pointerenter','focus'])b.addEventListener(event,()=>serviceImage(i).catch(()=>{}),{once:true})
 })
-const servicePreload=new IntersectionObserver(entries=>{
-  if(entries.some(entry=>entry.isIntersecting)){
-    servicePreload.disconnect()
-    for(let i=1;i<services.length;i++)serviceImage(i).catch(()=>{})
-  }
-},{rootMargin:'160px'})
-servicePreload.observe($('#tabs'))
 function detail(){
   pressed('#tabs',i=>i===current)
   let {price,time}=estimate(car,[current])
